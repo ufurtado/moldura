@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Foto com Moldura - Congresso da Família</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      max-width: 100%;
+      height: auto;
+    }
+    #baixar {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007b5f;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    #baixar:hover {
+      background-color: #005f46;
+    }
+  </style>
+</head>
+<body>
+  <h2>Monte sua foto com a moldura do Congresso da Família 💚</h2>
+  <input type="file" id="fotoInput" accept="image/*"><br>
+  <canvas id="canvas" width="1086" height="768"></canvas><br>
+  <button id="baixar">Baixar imagem com moldura</button>
+
+  <script>
+    const moldura = new Image();
+    moldura.src = 'moldura.jpeg';
+
+    document.getElementById('fotoInput').addEventListener('change', e => {
+      const arquivo = e.target.files[0];
+      if (!arquivo) return;
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        moldura.onload = () => {
+          ctx.drawImage(moldura, 0, 0, canvas.width, canvas.height);
+        };
+        if (moldura.complete) {
+          ctx.drawImage(moldura, 0, 0, canvas.width, canvas.height);
+        }
+      };
+      img.src = URL.createObjectURL(arquivo);
+    });
+
+    document.getElementById('baixar').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'foto_congresso_familia.png';
+      link.href = document.getElementById('canvas').toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>
